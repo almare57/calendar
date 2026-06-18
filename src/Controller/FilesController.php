@@ -45,7 +45,7 @@ class FilesController extends AppController
             if (!empty($events)) {
                 $this->Files->deleteAll([
                     'file' => $event->getSubject()->entity->file,
-                    'event_id IN' => $events
+                    'event_id IN' => $events,
                 ]);
             }
         });

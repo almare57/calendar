@@ -12,21 +12,21 @@ class RelationalTimeBehavior extends Behavior
             'attendee_cancellation' => [
                 'operation' => 'subtract',
                 'measure' => 'days',
-                'source' => 'event_start'
+                'source' => 'event_start',
             ],
             'booking_start' => [
                 'operation' => 'subtract',
                 'measure' => 'minutes',
-                'source' => 'event_start'
+                'source' => 'event_start',
             ],
             'booking_end' => [
                 'operation' => 'add',
                 'measure' => 'minutes',
-                'source' => 'event_end'
-            ]
+                'source' => 'event_end',
+            ],
         ],
         'format' => 'Y-m-d H:i:s',
-        'timezone' => 'UTC'
+        'timezone' => 'UTC',
     ];
 
     public function convertFromOffset(\ArrayObject $data)

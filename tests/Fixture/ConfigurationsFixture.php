@@ -9,7 +9,6 @@ use Cake\TestSuite\Fixture\TestFixture;
  */
 class ConfigurationsFixture extends TestFixture
 {
-
     /**
      * Fields
      *
@@ -40,7 +39,7 @@ class ConfigurationsFixture extends TestFixture
                 'name' => 'Lorem ipsum dolor sit amet',
                 'value' => 1,
                 'created' => '2018-11-05 02:11:23',
-                'modified' => '2018-11-05 02:11:23'
+                'modified' => '2018-11-05 02:11:23',
             ],
         ];
         parent::init();

@@ -9,16 +9,15 @@ use Cake\TestSuite\IntegrationTestCase;
  */
 class CommitteesControllerTest extends IntegrationTestCase
 {
-
     /**
      * Fixtures
      *
      * @var array
      */
     public $fixtures = [
-		'app.committees',
-		'app.honorarias'
-	];
+        'app.committees',
+        'app.honorarias',
+    ];
 
     /**
      * Test beforeFilter method

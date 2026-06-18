@@ -90,7 +90,7 @@ class Application extends BaseApplication
 
             // Add csrf middleware.
             ->add(new CsrfProtectionMiddleware([
-                'httpOnly' => true
+                'httpOnly' => true,
             ]));
 
         return $middlewareQueue;

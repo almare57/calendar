@@ -9,7 +9,6 @@ use Cake\TestSuite\Fixture\TestFixture;
  */
 class RegistrationsFixture extends TestFixture
 {
-
     /**
      * Fields
      *
@@ -60,7 +59,7 @@ class RegistrationsFixture extends TestFixture
                 'ad_assigned' => 1,
                 'transaction_id' => 'Lorem ipsum dolor sit amet',
                 'created' => '2018-11-05 02:11:23',
-                'modified' => '2018-11-05 02:11:23'
+                'modified' => '2018-11-05 02:11:23',
             ],
         ];
         parent::init();

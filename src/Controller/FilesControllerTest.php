@@ -9,16 +9,15 @@ use Cake\TestSuite\IntegrationTestCase;
  */
 class FilesControllerTest extends IntegrationTestCase
 {
-
     /**
      * Fixtures
      *
      * @var array
      */
     public $fixtures = [
-		'app.files',
-		'app.events'
-	];
+        'app.files',
+        'app.events',
+    ];
 
     /**
      * Test beforeFilter method

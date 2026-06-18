@@ -15,7 +15,6 @@ use Cake\Validation\Validator;
  */
 class RegistrationsTable extends Table
 {
-
     /**
      * Initialize method
      *
@@ -55,7 +54,7 @@ class RegistrationsTable extends Table
             ->requirePresence('type', 'create')
             ->notEmpty('type')
             ->add('type', 'inList', [
-                'rule' => ['inList', ['free', 'paid']]
+                'rule' => ['inList', ['free', 'paid']],
             ]);
 
         $validator
@@ -65,14 +64,14 @@ class RegistrationsTable extends Table
          $validator
             ->add('email', 'validFormat', [
                 'rule' => 'email',
-                'message' => 'The provided email is not valid.'
+                'message' => 'The provided email is not valid.',
             ])
             ->requirePresence('email', 'create')
             ->notEmpty('email')
             ->add('email', ['unique' => [
                 'rule' => ['validateUnique', ['scope' => 'event_id']],
                 'provider' => 'table',
-                'message' => 'The email address is already associated with a registration for this event.'
+                'message' => 'The email address is already associated with a registration for this event.',
             ]]);
 
         $validator
@@ -81,7 +80,7 @@ class RegistrationsTable extends Table
         $validator
             ->allowEmpty('ad_username')
             ->add('ad_username', ['unique' => [
-                'rule' => ['validateUnique', ['scope' => 'event_id']], 'provider' => 'table']
+                'rule' => ['validateUnique', ['scope' => 'event_id']], 'provider' => 'table'],
             ]);
 
         $validator
@@ -98,7 +97,7 @@ class RegistrationsTable extends Table
             ->requirePresence('status', 'create')
             ->notEmpty('status')
             ->add('status', 'inList', [
-                'rule' => ['inList', ['confirmed', 'cancelled', 'pending']]
+                'rule' => ['inList', ['confirmed', 'cancelled', 'pending']],
             ]);
 
         $validator

@@ -9,7 +9,6 @@ use Cake\TestSuite\Fixture\TestFixture;
  */
 class EventsFixture extends TestFixture
 {
-
     /**
      * Fields
      *
@@ -98,7 +97,7 @@ class EventsFixture extends TestFixture
                 'cancel_notification' => 1,
                 'reminder_notification' => 1,
                 'created' => '2018-11-05 02:11:23',
-                'modified' => '2018-11-05 02:11:23'
+                'modified' => '2018-11-05 02:11:23',
             ],
         ];
         parent::init();

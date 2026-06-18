@@ -24,29 +24,30 @@ class CalendarAdminController extends AppController
         $this->Security->setConfig('unlockedActions', ['edit']);
     }
 
-    public function edit() {
+    public function edit()
+    {
         $configurations = TableRegistry::getTableLocator()->get('Configurations');
         $calendarConfigurations = TableRegistry::getTableLocator()->get('CalendarSuperConfigurations');
 
         if ($this->request->getData('id')) {
-	        $configuration = $configurations->get(7); // Return article with id 12
+            $configuration = $configurations->get(7); // Return article with id 12
 
-	    $configuration->value = $this->request->getData('value');
-	    $configurations->save($configuration);
+            $configuration->value = $this->request->getData('value');
+            $configurations->save($configuration);
 
-	    $message = $calendarConfigurations->get(1);
+            $message = $calendarConfigurations->get(1);
 
-	    $message->value = $this->request->getData('Honoraria.message');
-	    $calendarConfigurations->save($message);
+            $message->value = $this->request->getData('Honoraria.message');
+            $calendarConfigurations->save($message);
 
-	    $this->Flash->success('Updated successfully');
-    }
+            $this->Flash->success('Updated successfully');
+        }
 
     // get the message
-    $message = $calendarConfigurations->find()->where(['id' => 1])->first();
-    
-    $this->set('message', $message->value);
+        $message = $calendarConfigurations->find()->where(['id' => 1])->first();
 
-    $this->set('configuration', $configurations->find()->where(['id' => 7])->first());
-  }
+        $this->set('message', $message->value);
+
+        $this->set('configuration', $configurations->find()->where(['id' => 7])->first());
+    }
 }

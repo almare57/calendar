@@ -9,7 +9,6 @@ use Cake\TestSuite\Fixture\TestFixture;
  */
 class EventsToolsFixture extends TestFixture
 {
-
     /**
      * Fields
      *
@@ -36,7 +35,7 @@ class EventsToolsFixture extends TestFixture
             [
                 'id' => 1,
                 'tool_id' => 1,
-                'event_id' => 1
+                'event_id' => 1,
             ],
         ];
         parent::init();

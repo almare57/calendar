@@ -9,7 +9,6 @@ use Cake\TestSuite\TestCase;
  */
 class FriendlyTimeBehaviorTest extends TestCase
 {
-
     /**
      * Test subject
      *

@@ -10,7 +10,6 @@ use Cake\TestSuite\TestCase;
  */
 class FilesTableTest extends TestCase
 {
-
     /**
      * Test subject
      *
@@ -24,9 +23,9 @@ class FilesTableTest extends TestCase
      * @var array
      */
     public $fixtures = [
-		'app.files',
-		'app.events'
-	];
+        'app.files',
+        'app.events',
+    ];
 
     /**
      * setUp method

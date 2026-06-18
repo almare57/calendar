@@ -29,6 +29,9 @@ echo " - tmp"
 mkdir -p tmp && chmod 777 tmp
 echo " - vendor"
 mkdir -p vendor && chmod 777 vendor
+echo " - build/cov"
+mkdir -p tmp && chmod 777 build/cov
+
 echo "Done. All local directories and permissions should be set"
 
 echo

@@ -9,16 +9,15 @@ use Cake\TestSuite\IntegrationTestCase;
  */
 class CategoriesControllerTest extends IntegrationTestCase
 {
-
     /**
      * Fixtures
      *
      * @var array
      */
     public $fixtures = [
-		'app.categories',
-		'app.events'
-	];
+        'app.categories',
+        'app.events',
+    ];
 
     /**
      * Test beforeFilter method

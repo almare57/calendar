@@ -28,7 +28,6 @@ use Cake\Log\Log;
  */
 class EventsTable extends Table
 {
-
     /**
      * Initialize method
      *
@@ -51,30 +50,30 @@ class EventsTable extends Table
         $this->belongsTo('Contacts', ['joinType' => 'INNER']);
         $this->belongsTo('FulfillsPrerequisites', [
             'className' => 'Prerequisites',
-            'foreignKey' => 'fulfills_prerequisite_id'
+            'foreignKey' => 'fulfills_prerequisite_id',
         ]);
         $this->belongsTo('RequiresPrerequisites', [
             'className' => 'Prerequisites',
-            'foreignKey' => 'requires_prerequisite_id'
+            'foreignKey' => 'requires_prerequisite_id',
         ]);
         $this->belongsTo('PartOfs', [
             'className' => 'Events',
-            'foreignKey' => 'part_of_id'
+            'foreignKey' => 'part_of_id',
         ]);
         $this->belongsTo('CopyOfs', [
             'className' => 'Events',
-            'foreignKey' => 'copy_of_id'
+            'foreignKey' => 'copy_of_id',
         ]);
         $this->hasOne('Honoraria');
         $this->belongsToMany('Categories');
         $this->belongsToMany('Tools');
         $this->hasMany('Files', [
-            'dependent' => true
+            'dependent' => true,
         ]);
         $this->hasMany('Registrations');
         $this->hasMany('OldRegistrations', [
             'className' => 'Registrations',
-            'foreign_key' => 'event_id'
+            'foreign_key' => 'event_id',
         ]);
     }
 
@@ -131,7 +130,7 @@ class EventsTable extends Table
                     }
 
                     return true;
-                }
+                },
             ]);
 
         $validator
@@ -146,7 +145,7 @@ class EventsTable extends Table
 
                     return true;
                 },
-                'message' => 'The event can not end before it starts.'
+                'message' => 'The event can not end before it starts.',
             ]);
 
         $validator
@@ -187,7 +186,7 @@ class EventsTable extends Table
             ->requirePresence('age_restriction', 'create')
             ->notEmpty('age_restriction')
             ->add('age_restriction', 'inList', [
-                'rule' => ['inList', [0, 13, 16, 18, 21]]
+                'rule' => ['inList', [0, 13, 16, 18, 21]],
             ]);
 
         $validator
@@ -203,7 +202,7 @@ class EventsTable extends Table
         $validator
             ->allowEmpty('extend_registration')
             ->add('extend_registration', 'inList', [
-                'rule' => ['inList', [0, 15, 20, 25, 30]]
+                'rule' => ['inList', [0, 15, 20, 25, 30]],
             ]);
 
         $validator
@@ -245,7 +244,7 @@ class EventsTable extends Table
                         $context['field'] => $value,
                         'booking_start <' => $context['data']['booking_end'],
                         'booking_end >' => $context['data']['booking_start'],
-                        'status IN' => ['approved', 'pending']
+                        'status IN' => ['approved', 'pending'],
                     ];
 
                     if (isset($context['data']['id'])) {
@@ -270,7 +269,7 @@ class EventsTable extends Table
                     }
 
                     return 'The room selected for this event is not available at the requested time. Conflicts with ' . $conflict . '.';
-                }
+                },
             ]);
 
         $validator
@@ -297,14 +296,13 @@ class EventsTable extends Table
                         }
                     }
 
-
                     $unavailableTools = [];
                     $toolNames = [];
                     foreach ($values['_ids'] as $tool) {
                         $query = [
                             'Events.booking_start <' => $context['data']['booking_end'],
                             'Events.booking_end >' => $context['data']['booking_start'],
-                            'status IN' => ['approved', 'pending']
+                            'status IN' => ['approved', 'pending'],
                         ];
 
                         if (isset($context['data']['id'])) {
@@ -317,7 +315,7 @@ class EventsTable extends Table
                                 ['EventsTools' => 'events_tools'],
                                 [
                                     'EventsTools.tool_id' => $tool,
-                                    'Events.id = EventsTools.event_id'
+                                    'Events.id = EventsTools.event_id',
                                 ],
                                 ['EventsTools.tool_id' => 'integer']
                             );
@@ -328,7 +326,7 @@ class EventsTable extends Table
                                 $query = $tools
                                     ->find('list', [
                                         'keyField' => 'id',
-                                        'valueField' => 'name'
+                                        'valueField' => 'name',
                                     ]);
                                 foreach ($query as $id => $name) {
                                     $toolNames[$id] = $name;
@@ -349,7 +347,7 @@ class EventsTable extends Table
                     }
 
                     return true;
-                }
+                },
             ]);
 
         $validator
@@ -366,7 +364,7 @@ class EventsTable extends Table
             ->requirePresence('status', 'create')
             ->notEmpty('status')
             ->add('status', 'inList', [
-                'rule' => ['inList', ['approved', 'completed', 'cancelled', 'pending', 'rejected']]
+                'rule' => ['inList', ['approved', 'completed', 'cancelled', 'pending', 'rejected']],
             ]);
 
         $validator
@@ -456,7 +454,7 @@ class EventsTable extends Table
             ->innerJoinWith(
                 'Registrations',
                 function ($q) {
-                    return $q->where(['Registrations.status NOT IN' => ['cancelled','rejected']]);
+                    return $q->where(['Registrations.status NOT IN' => ['cancelled', 'rejected']]);
                 }
             )
             ->count();
@@ -547,4 +545,3 @@ class EventsTable extends Table
         return $this->exists(['id' => $id, 'created_by' => $user]);
     }
 }
-

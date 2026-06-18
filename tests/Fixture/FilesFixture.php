@@ -9,7 +9,6 @@ use Cake\TestSuite\Fixture\TestFixture;
  */
 class FilesFixture extends TestFixture
 {
-
     /**
      * Fields
      *
@@ -46,7 +45,7 @@ class FilesFixture extends TestFixture
                 'event_id' => 1,
                 'private' => 1,
                 'created' => '2018-11-05 02:11:23',
-                'modified' => '2018-11-05 02:11:23'
+                'modified' => '2018-11-05 02:11:23',
             ],
         ];
         parent::init();

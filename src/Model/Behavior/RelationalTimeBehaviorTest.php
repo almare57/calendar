@@ -9,7 +9,6 @@ use Cake\TestSuite\TestCase;
  */
 class RelationalTimeBehaviorTest extends TestCase
 {
-
     /**
      * Test subject
      *

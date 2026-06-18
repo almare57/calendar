@@ -15,7 +15,6 @@ use Cake\Validation\Validator;
  */
 class EventsToolsTable extends Table
 {
-
     /**
      * Initialize method
      *
@@ -32,11 +31,11 @@ class EventsToolsTable extends Table
 
         $this->belongsTo('Tools', [
             'foreignKey' => 'tool_id',
-            'joinType' => 'INNER'
+            'joinType' => 'INNER',
         ]);
         $this->belongsTo('Events', [
             'foreignKey' => 'event_id',
-            'joinType' => 'INNER'
+            'joinType' => 'INNER',
         ]);
     }
 

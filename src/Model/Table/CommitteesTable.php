@@ -14,7 +14,6 @@ use Cake\Validation\Validator;
  */
 class CommitteesTable extends Table
 {
-
     /**
      * Initialize method
      *

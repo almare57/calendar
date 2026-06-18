@@ -20,7 +20,6 @@ use Cake\ORM\Entity;
  */
 class Honorarium extends Entity
 {
-
     /**
      * Fields that can be mass assigned using newEntity() or patchEntity().
      *

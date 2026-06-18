@@ -14,7 +14,6 @@ use Cake\Validation\Validator;
  */
 class RoomsTable extends Table
 {
-
     /**
      * Initialize method
      *

@@ -24,7 +24,6 @@ use BootstrapUI\View\UIView;
  */
 class AppView extends UIView
 {
-
     /**
      * Initialization hook method.
      *

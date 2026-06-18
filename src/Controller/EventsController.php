@@ -1,7 +1,6 @@
 <?php
 namespace App\Controller;
 
-
 use App\Controller\Component\EmailComponent;
 use App\Model\Entity\Contact;
 use App\Model\Entity\File;
@@ -9,7 +8,6 @@ use LdapRecord\Models\ActiveDirectory\User;
 use LdapRecord\Models\ActiveDirectory\Group;
 use LdapRecord\Container;
 use LdapRecord\Connection;
-
 use App\Controller\AppController;
 use Cake\Core\Configure;
 use Cake\Event\Event;
@@ -20,7 +18,6 @@ use Cake\Routing\Router;
 use Cake\View\View;
 use FeedIo\Factory;
 use FeedIo\Feed;
-
 
 /**
  * Events Controller
@@ -33,12 +30,13 @@ class EventsController extends AppController
     public $paginate = [
        'sortWhitelist' => ['Events.event_start', 'Events.created'],
        'order' => [
-             'Events.event_start' => 'asc'
+             'Events.event_start' => 'asc',
        ],
-       'maxLimit' => PHP_INT_MAX
+       'maxLimit' => PHP_INT_MAX,
      ];
 
-    public function initialize(){
+    public function initialize()
+    {
         parent::initialize();
         $this->loadComponent('Email');
     }
@@ -135,7 +133,7 @@ class EventsController extends AppController
                     $event->getSubject()->query
                         ->where(
                             [
-                            'Events.part_of_id IS NULL'
+                            'Events.part_of_id IS NULL',
                             ]
                         )
                         ->order(['Events.created' => 'DESC']);
@@ -197,8 +195,8 @@ class EventsController extends AppController
                     'use_tls' => $cfg['use_tls'],
                     'options' => [
                         // See: http://php.net/ldap_set_option
-                        LDAP_OPT_X_TLS_REQUIRE_CERT => LDAP_OPT_X_TLS_NEVER
-                    ]
+                        LDAP_OPT_X_TLS_REQUIRE_CERT => LDAP_OPT_X_TLS_NEVER,
+                    ],
                 ]);
 
                 $connection->connect();
@@ -211,7 +209,7 @@ class EventsController extends AppController
 
                         $grouprec = $connection->query()->where([
                                 ['cn', '=', $groupname],
-                                ['objectclass', '=', 'group']
+                                ['objectclass', '=', 'group'],
                         ])->first();
 
                         $group = Group::find($grouprec['dn']);
@@ -246,18 +244,17 @@ class EventsController extends AppController
                     'Events.long_description',
                     'Rooms.name',
                     'Contacts.name',
-                    'Events.modified'
+                    'Events.modified',
                 ]
             )
             ->where(
                 [
                     'Events.event_start >=' => $today,
-                    'Events.status' => 'approved'
+                    'Events.status' => 'approved',
                 ]
             )
             ->contain(['Rooms', 'Contacts', 'Categories', 'Files'])
             ->order(['event_start' => 'ASC']);
-
 
         $output = [];
         /** @var \App\Model\Entity\Event $event */
@@ -284,7 +281,6 @@ class EventsController extends AppController
                 "totalSpaces" => $initialTotalSpaces,
                 "filledSpaces" => $initialFilledSpaces,
             ];
-
 
             $imageEndings = ["png", "jpeg", "jpg", "gif", "webp", "svg"];
 
@@ -321,6 +317,7 @@ class EventsController extends AppController
                 ->withStringBody($this->eventsJson())
                 ->withType('application/json')
                 ->withAddedHeader("Access-Control-Allow-Origin", "*");
+
             return $this->response;
         }
 
@@ -343,13 +340,13 @@ class EventsController extends AppController
                 'Events.long_description',
                 'Rooms.name',
                 'Contacts.name',
-                'Events.modified'
+                'Events.modified',
                 ]
             )
             ->where(
                 [
                 'Events.event_start >=' => $today,
-                'Events.status' => 'approved'
+                'Events.status' => 'approved',
                 ]
             )
             ->contain(['Rooms', 'Contacts', 'Categories', 'Files'])
@@ -444,7 +441,6 @@ class EventsController extends AppController
             ]));
             $feed->setDescription('Events and Classes available at the Dallas Makerspace' . $description_addon);
 
-
             // add each event/class in feed
             /** @var \App\Model\Entity\Event $event */
             foreach ($events as $event) {
@@ -510,22 +506,22 @@ class EventsController extends AppController
             $feedIo = Factory::create()->getFeedIo();
 
             if ($feedtype === "json") {
-                $feed->setPublicId(Router::url(['controller' => 'events', 'action' => 'feed/json', '_ssl' => true,]));
-                $feed->setLink(Router::url(['controller' => 'events', 'action' => 'feed/json', '_ssl' => true,]));
+                $feed->setPublicId(Router::url(['controller' => 'events', 'action' => 'feed/json', '_ssl' => true, ]));
+                $feed->setLink(Router::url(['controller' => 'events', 'action' => 'feed/json', '_ssl' => true, ]));
 
                 $this->response = $this->response
                     ->withStringBody($feedIo->format($feed, 'json'))
                     ->withType('application/json');
             } elseif ($feedtype === "rss") {
-                $feed->setPublicId(Router::url(['controller' => 'events', 'action' => 'feed/rss', '_ssl' => true,]));
-                $feed->setLink(Router::url(['controller' => 'events', 'action' => 'feed/rss', '_ssl' => true,]));
+                $feed->setPublicId(Router::url(['controller' => 'events', 'action' => 'feed/rss', '_ssl' => true, ]));
+                $feed->setLink(Router::url(['controller' => 'events', 'action' => 'feed/rss', '_ssl' => true, ]));
 
                 $this->response = $this->response
                     ->withStringBody($feedIo->format($feed, 'rss'))
                     ->withType('text/xml');
             } else { // Default to RSS
-                $feed->setPublicId(Router::url(['controller' => 'events', 'action' => 'feed/rss', '_ssl' => true,]));
-                $feed->setLink(Router::url(['controller' => 'events', 'action' => 'feed/rss', '_ssl' => true,]));
+                $feed->setPublicId(Router::url(['controller' => 'events', 'action' => 'feed/rss', '_ssl' => true, ]));
+                $feed->setLink(Router::url(['controller' => 'events', 'action' => 'feed/rss', '_ssl' => true, ]));
 
                 $this->response = $this->response
                     ->withStringBody($feedIo->format($feed, 'rss'))
@@ -559,16 +555,16 @@ class EventsController extends AppController
                         'Rooms.id',
                         'Rooms.name',
                         'Contacts.name',
-                        'registration_count' => "count(Registrations.id)"
+                        'registration_count' => "count(Registrations.id)",
                         ]
                     )
                     ->leftJoinWith('Registrations', function ($q) {
-                        return $q->where(['Registrations.status NOT IN' => ['cancelled','rejected']]);
+                        return $q->where(['Registrations.status NOT IN' => ['cancelled', 'rejected']]);
                     })
                     ->where(
                         [
                         'Events.event_start >=' => $today,
-                        'Events.status' => 'approved'
+                        'Events.status' => 'approved',
                         ]
                     )
                     ->group('Events.id')
@@ -577,7 +573,7 @@ class EventsController extends AppController
                 $this->__applyQueryFilters($event);
 
                 $this->paginate['limit'] = 2147483647;
-                $this->paginate['order'] = array('Events.event_start' => 'ASC');
+                $this->paginate['order'] = ['Events.event_start' => 'ASC'];
             }
         );
 
@@ -606,13 +602,13 @@ class EventsController extends AppController
                         'Events.short_description',
                         'Rooms.id',
                         'Rooms.name',
-                        'Contacts.name'
+                        'Contacts.name',
                         ]
                     )
                     ->where(
                         [
                         'Events.event_start >=' => $today,
-                        'Events.status' => 'approved'
+                        'Events.status' => 'approved',
                         ]
                     )
                     ->contain(['Rooms', 'Contacts'])
@@ -695,7 +691,7 @@ class EventsController extends AppController
                         'Events.name',
                         'Events.short_description',
                         'Rooms.id',
-                        'Rooms.name'
+                        'Rooms.name',
                         ]
                     )
                     ->where(
@@ -743,14 +739,14 @@ class EventsController extends AppController
                         'Events.status',
                         'Events.created',
                         'Rooms.id',
-                        'Rooms.name'
+                        'Rooms.name',
                         ]
                     )
                     ->where(
                         [
                         //'Events.event_start >=' => $today,
                         'Events.status IN' => ['approved', 'cancelled', 'completed', 'pending', 'rejected'],
-                        'Events.created_by' => $this->Auth->user('samaccountname')
+                        'Events.created_by' => $this->Auth->user('samaccountname'),
                         ]
                     )
                     ->contain(['Rooms'])
@@ -782,13 +778,13 @@ class EventsController extends AppController
                         'Events.name',
                         'Events.short_description',
                         'Rooms.id',
-                        'Rooms.name'
+                        'Rooms.name',
                         ]
                     )
                     ->where(
                         [
                         //'Events.event_start >=' => $today,
-                        'Events.status IN' => ['approved', 'completed', 'pending']
+                        'Events.status IN' => ['approved', 'completed', 'pending'],
                         ]
                     )
                     ->innerJoinWith(
@@ -819,7 +815,7 @@ class EventsController extends AppController
                         [
                         'Events.part_of_id IS NULL',
                         'Events.status' => 'pending',
-                        'Honoraria.id IS NULL'
+                        'Honoraria.id IS NULL',
                         ]
                     )
                     ->contain(['Honoraria'])
@@ -861,7 +857,7 @@ class EventsController extends AppController
                     },
                     'OldRegistrations' => function ($q) {
                         return $q->where(['OldRegistrations.status' => 'confirmed']);
-                    }
+                    },
                     ]
                 )
                 ->where(
@@ -869,12 +865,12 @@ class EventsController extends AppController
                     'Events.status' => 'completed',
                     'Events.event_start >=' => $start_date->format('Y-m-d H:i:s'),
                     'Events.event_start <=' => $end_date->format('Y-m-d H:i:s'),
-                    'Honoraria.id IS NOT' => null
+                    'Honoraria.id IS NOT' => null,
                     ]
                 )
                 ->order(
                     [
-                    'Events.event_start' => 'ASC'
+                    'Events.event_start' => 'ASC',
                     ]
                 );
 
@@ -897,7 +893,7 @@ class EventsController extends AppController
             'Attendees',
             'Requirements Met',
             'Pay Contact?',
-            'Paid'
+            'Paid',
         ];
 
         $oldCutoff = new Time('2017-01-01 00:00', 'America/Chicago');
@@ -917,7 +913,7 @@ class EventsController extends AppController
                 },
                 'OldRegistrations' => function ($q) {
                     return $q->where(['OldRegistrations.status' => 'confirmed']);
-                }
+                },
                 ]
             )
             ->where(
@@ -925,12 +921,12 @@ class EventsController extends AppController
                 'Events.status' => 'completed',
                 'Events.event_start >=' => $start_date->format('Y-m-d H:i:s'),
                 'Events.event_start <=' => $end_date->format('Y-m-d H:i:s'),
-                'Honoraria.id IS NOT' => null
+                'Honoraria.id IS NOT' => null,
                 ]
             )
             ->order(
                 [
-                'Events.event_start' => 'ASC'
+                'Events.event_start' => 'ASC',
                 ]
             );
 
@@ -940,7 +936,7 @@ class EventsController extends AppController
             'Pending',
             'Missing Info',
             'Denied',
-            'Paid by Script'
+            'Paid by Script',
         ];
 
         foreach ($data as $row) {
@@ -956,7 +952,7 @@ class EventsController extends AppController
                     count($row->registrations),
                     'Honoraria Met',
                     ($row->honorarium->pay_contact ? 'Yes' : 'No'),
-                    $payTypes[$row->honorarium->paid]
+                    $payTypes[$row->honorarium->paid],
                 ];
             } else {
                 $export[] = [
@@ -970,7 +966,7 @@ class EventsController extends AppController
                     count($row->registrations),
                     'Honoraria Not Met',
                     "Don't Pay",
-                    'N/A'
+                    'N/A',
                 ];
             }
         }
@@ -978,7 +974,7 @@ class EventsController extends AppController
         $_serialize = 'export';
 
         $this->response = $this->response->withDownload('honoria_export.csv');
-	    $this->viewBuilder()->className('CsvView.Csv');
+        $this->viewBuilder()->className('CsvView.Csv');
         $this->set(compact('export', '_serialize'));
     }
 
@@ -991,10 +987,10 @@ class EventsController extends AppController
                     [
                     'Events.part_of_id IS NULL',
                     'Events.status' => 'pending',
-                    'Honoraria.id IS NOT NULL'
+                    'Honoraria.id IS NOT NULL',
                     ]
                 )
-                    ->contain(['Honoraria' => ['Committees'],'Contacts']);
+                    ->contain(['Honoraria' => ['Committees'], 'Contacts']);
 
                 if (!isset($_GET['sort'])) {
                     $event->getSubject()->query->order(['event_start' => 'DESC']);
@@ -1022,7 +1018,7 @@ class EventsController extends AppController
                         'Events.status IN' => ['approved', 'completed'],
                         'Events.event_start >=' => $nextMonthStart,
                         'Events.event_end <=' => $nextMonthEnd,
-                        'Honoraria.id IS NOT NULL'
+                        'Honoraria.id IS NOT NULL',
                     ]
                 )->contain(['Honoraria'])->toList();
             $months[$nextMonth] = count($results);
@@ -1040,7 +1036,7 @@ class EventsController extends AppController
                     [
                         'Events.part_of_id IS NULL',
                         'Events.status IN' => ['approved', 'completed'],
-                        'Honoraria.id IS NOT NULL'
+                        'Honoraria.id IS NOT NULL',
                     ]
                 )
                     ->contain(['Honoraria']);
@@ -1065,7 +1061,7 @@ class EventsController extends AppController
                     [
                         'Events.part_of_id IS NULL',
                         'Events.status' => 'rejected',
-                        'Honoraria.id IS NOT NULL'
+                        'Honoraria.id IS NOT NULL',
                     ]
                 )
                     ->contain(['Honoraria']);
@@ -1110,7 +1106,6 @@ class EventsController extends AppController
                     $contact,
                     $event->getSubject()->entity, //Event
                 );
-
             }
         );
 
@@ -1148,12 +1143,10 @@ class EventsController extends AppController
                     ->where(['ad_username' => $event->getSubject()->entity->created_by])
                     ->first();
 
-
                 $this->Email->sendEventRejected(
                     $contact,
                     $event->getSubject()->entity, //Event
                 );
-
             }
         );
 
@@ -1185,7 +1178,7 @@ class EventsController extends AppController
                         'Registrations',
                         'RequiresPrerequisites',
                         'Rooms',
-                        'Tools'
+                        'Tools',
                     ]
                 );
             }
@@ -1236,34 +1229,37 @@ class EventsController extends AppController
         return $this->Crud->execute();
     }
 
-    public function getAddToCalLinks(object $event) {
+    public function getAddToCalLinks(object $event)
+    {
         $start_date_iso8601 = $this->getISO8601Date($event->event_start);
         $end_date_iso8601 = $this->getISO8601Date($event->event_end);
         $start_date_c = urlencode($event->event_start->setTimezone('America/Chicago')->i18nFormat("yyyy-MM-dd'T'HH:mm:ss")); // 2020-04-19T13:30:00Z
         $end_date_c = urlencode($event->event_end->setTimezone('America/Chicago')->i18nFormat("yyyy-MM-dd'T'HH:mm:ss"));
         $title = urlencode($event->name);
         $event_url = Router::url(['controller' => 'Events', 'action' => 'view', 'id' => $event->id], true);
-        $description = urlencode($event->short_description. "\r\n\r\n" . $event_url);
+        $description = urlencode($event->short_description . "\r\n\r\n" . $event_url);
         $address = '1825%20Monetary%20Ln%20%23104%20Carrollton%2C%20TX%2075006';
         $gcal = [
             "icon" => "gcal.svg",
             "url" => "https://calendar.google.com/calendar/render?action=TEMPLATE&dates=$start_date_iso8601%2F$end_date_iso8601&details=$description&location=$address&text=$title",
-            "hint" => "Add to Google Calendar"
+            "hint" => "Add to Google Calendar",
         ];
         $outlook = [
             "icon" => "outlook.svg",
             "url" => "https://outlook.live.com/calendar/0/deeplink/compose?allday=false&body=$description&enddt=$end_date_c&location=$address&path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&startdt=$start_date_c&subject=$title",
-            "hint" => "Add to Outlook"
+            "hint" => "Add to Outlook",
         ];
         $apple = [
             "icon" => "apple.svg",
             "url" => Router::url(['controller' => 'Events', 'action' => 'ics', $event->id], true),
-            "hint" => "Add to iPhone / mac"
+            "hint" => "Add to iPhone / mac",
         ];
+
         return [$gcal, $outlook, $apple];
     }
 
-    public function getISO8601Date(\Cake\I18n\FrozenTime $start_date) {
+    public function getISO8601Date(\Cake\I18n\FrozenTime $start_date)
+    {
         return $start_date->i18nFormat("yyyyMMdd'T'HHmmss'Z'");
     }
 
@@ -1296,13 +1292,12 @@ class EventsController extends AppController
                 ->withType('ics')
                 ->withDownload($filename)
                 ->withStringBody("$vcalendar");
-
     }
 
     public function add()
     {
         $this->calendarConfigurations = TableRegistry::get('CalendarSuperConfigurations');
-	    $this->set('honorariaMessage', $this->calendarConfigurations->get(1)->value);
+        $this->set('honorariaMessage', $this->calendarConfigurations->get(1)->value);
 
         $this->Configurations = TableRegistry::get('Configurations');
         $config = $this->Configurations->find('list')->toArray();
@@ -1313,7 +1308,7 @@ class EventsController extends AppController
         $this->Crud->action()
             ->saveOptions(
                 [
-                'associated' => ['Categories', 'Contacts', 'Contacts.W9s', 'Files', 'Honoraria', 'Tools']
+                'associated' => ['Categories', 'Contacts', 'Contacts.W9s', 'Files', 'Honoraria', 'Tools'],
                 ]
             );
 
@@ -1331,14 +1326,14 @@ class EventsController extends AppController
                             $event->getSubject()->entity = $this->Events->get(
                                 $this->request->getQuery('copy'),
                                 [
-                                    'contain' => ['Categories', 'Contacts', 'Files', 'FulfillsPrerequisites', 'Honoraria', 'Honoraria.Committees', 'RequiresPrerequisites', 'Tools']
+                                    'contain' => ['Categories', 'Contacts', 'Files', 'FulfillsPrerequisites', 'Honoraria', 'Honoraria.Committees', 'RequiresPrerequisites', 'Tools'],
                                 ]
                             );
                         } else {
                             $copy = $this->Events->get(
                                 $this->request->getQuery('copy'),
                                 [
-                                    'contain' => ['Files']
+                                    'contain' => ['Files'],
                                 ]
                             );
                             $event->subject->entity->files = $copy->files;
@@ -1403,7 +1398,7 @@ class EventsController extends AppController
         $this->Crud->action()
             ->saveOptions(
                 [
-                'associated' => ['Categories', 'Files', 'Tools']
+                'associated' => ['Categories', 'Files', 'Tools'],
                 ]
             );
 
@@ -1521,7 +1516,7 @@ class EventsController extends AppController
                     ->find('all')
                     ->where([
                         'event_id' => $event->id,
-                        'status' => 'pending'
+                        'status' => 'pending',
                     ]);
 
                 foreach ($registrations as $registration) {
@@ -1546,7 +1541,7 @@ class EventsController extends AppController
                 [
                 'Events.status' => 'pending',
                 'Events.created <' => $approvedTime,
-                'Honoraria.id IS NULL'
+                'Honoraria.id IS NULL',
                 ]
             )
             ->contain(['Honoraria']);
@@ -1565,7 +1560,7 @@ class EventsController extends AppController
                 [
                 'Events.status' => 'pending',
                 'Events.created <' => $honorariadTime,
-                'Honoraria.id IS NOT NULL'
+                'Honoraria.id IS NOT NULL',
                 ]
             )
             ->contain(['Honoraria']);
@@ -1584,7 +1579,7 @@ class EventsController extends AppController
                 'Events.status' => 'approved',
                 'Events.attendee_cancellation <' => $tomorrow,
                 'Events.part_of_id IS NULL',
-                'Events.cancel_notification' => 0
+                'Events.cancel_notification' => 0,
                 ]
             );
 
@@ -1593,7 +1588,7 @@ class EventsController extends AppController
                 ->find('all')
                 ->where([
                         'event_id' => $event->id,
-                        'status IN' => ['confirmed', 'pending']
+                        'status IN' => ['confirmed', 'pending'],
                 ]);
 
             foreach ($registrations as $registration) {
@@ -1614,7 +1609,7 @@ class EventsController extends AppController
                 [
                 'Events.status' => 'approved',
                 'Events.event_start <' => $tomorrow,
-                'Events.reminder_notification' => 0
+                'Events.reminder_notification' => 0,
                 ]
             );
 
@@ -1678,12 +1673,12 @@ class EventsController extends AppController
             'list',
             [
             'keyField' => 'id',
-            'valueField' => 'contact_list_label'
+            'valueField' => 'contact_list_label',
             ]
         )->where(
             [
                 'ad_username IS NULL',
-                'blacklisted' => false
+                'blacklisted' => false,
                 ]
         )->order('name ASC');
 
@@ -1856,7 +1851,7 @@ class EventsController extends AppController
                 ->group('Events.id')
                 ->having(
                     [
-                    $event->getSubject()->query->newExpr('COUNT(DISTINCT Categories.id) = 2')
+                    $event->getSubject()->query->newExpr('COUNT(DISTINCT Categories.id) = 2'),
                     ]
                 );
         }

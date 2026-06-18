@@ -9,23 +9,22 @@ use Cake\TestSuite\IntegrationTestCase;
  */
 class EventsControllerTest extends IntegrationTestCase
 {
-
     /**
      * Fixtures
      *
      * @var array
      */
     public $fixtures = [
-		'app.events',
-		'app.rooms',
-		'app.contacts',
-		'app.prerequisites',
-		'app.honorarias',
-		'app.categories',
-		'app.tools',
-		'app.files',
-		'app.registrations'
-	];
+        'app.events',
+        'app.rooms',
+        'app.contacts',
+        'app.prerequisites',
+        'app.honorarias',
+        'app.categories',
+        'app.tools',
+        'app.files',
+        'app.registrations',
+    ];
 
     /**
      * Test beforeFilter method

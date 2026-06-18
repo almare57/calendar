@@ -19,7 +19,6 @@ use Cake\Utility\Security;
  */
 class RegistrationsController extends AppController
 {
-
     public function beforeFilter(Event $event)
     {
         parent::beforeFilter($event);
@@ -36,15 +35,17 @@ class RegistrationsController extends AppController
 
     public function event($eventId = null)
     {
-        if ($this->Auth->user() && $this->Registrations->exists([
+        if (
+            $this->Auth->user() && $this->Registrations->exists([
                 'event_id' => $eventId,
-                'ad_username' => $this->Auth->user('samaccountname')
-            ])) {
+                'ad_username' => $this->Auth->user('samaccountname'),
+            ])
+        ) {
             $registration = $this->Registrations->find('all')
                 ->select(['id'])
                 ->where([
                     'event_id' => $eventId,
-                    'ad_username' => $this->Auth->user('samaccountname')
+                    'ad_username' => $this->Auth->user('samaccountname'),
                 ])
                 ->first();
 
@@ -53,11 +54,13 @@ class RegistrationsController extends AppController
 
         $this->Events = TableRegistry::get('Events');
         $now = new Time();
-        if (!$this->Events->exists([
+        if (
+            !$this->Events->exists([
             'id' => $eventId,
             'status' => 'approved',
             'part_of_id IS NULL',
-        ])) {
+            ])
+        ) {
             return $this->redirect($this->referer());
         }
 
@@ -72,7 +75,7 @@ class RegistrationsController extends AppController
 
         $this->Crud->on('beforeRender', function (Event $event) {
             $eventInfo = $this->Events->get($this->passedArgs[0], [
-                'contain' => 'RequiresPrerequisites'
+                'contain' => 'RequiresPrerequisites',
             ]);
             $this->set('event', $eventInfo);
             $this->set(
@@ -138,12 +141,12 @@ class RegistrationsController extends AppController
                             'email' => $registration->email,
                             'phone' => $registration->phone,
                             'firstName' => $firstName,
-                            'lastName' => $lastName
+                            'lastName' => $lastName,
                         ],
                         'customFields' => [
                             'event_id' => $registration->event_id,
-                            'event_name' => $eventData->name
-                        ]
+                            'event_name' => $eventData->name,
+                        ],
                     ]);
 
                     if (isset($result->success) && $result->success) {
@@ -182,7 +185,6 @@ class RegistrationsController extends AppController
                     $registration, //Registration
                     $eventReference, //Event
                 );
-
             } else {
                 $this->Email->sendRegistrationConfirmation(
                     $registration, //Registration
@@ -201,7 +203,7 @@ class RegistrationsController extends AppController
         $this->Crud->on('beforeRedirect', function (Event $event) {
             $event->getSubject()->url = [
                 'action' => 'view',
-                $event->getSubject()->entity->id
+                $event->getSubject()->entity->id,
             ];
 
             if (!$event->getSubject()->entity->ad_username) {
@@ -241,7 +243,7 @@ class RegistrationsController extends AppController
         if (in_array($this->request->getParam('action'), ['accept', 'cancel', 'reject', 'view'])) {
             if (isset($user['samaccountname'])) {
                 $registration = $this->Registrations->get($regId, [
-                    'contain' => ['Events']
+                    'contain' => ['Events'],
                 ]);
 
                 if ($user['samaccountname'] == $registration->event->created_by) {
@@ -254,7 +256,7 @@ class RegistrationsController extends AppController
 
         return $this->Registrations->isOwnedBy($regId, [
                 'ad_username' => (isset($user['samaccountname']) ? $user['samaccountname'] : null),
-                'edit_key' => (isset($this->request->query['edit_key']) ? $this->request->query['edit_key'] : null)
+                'edit_key' => (isset($this->request->query['edit_key']) ? $this->request->query['edit_key'] : null),
             ]) || parent::isAuthorized($user);
     }
 
@@ -303,7 +305,7 @@ class RegistrationsController extends AppController
         $this->Crud->on('beforeRedirect', function (Event $event) {
             $event->getSubject()->url = [
                 'action' => 'view',
-                $event->getSubject()->entity->id
+                $event->getSubject()->entity->id,
             ];
 
             if (!$event->getSubject()->entity->ad_username) {

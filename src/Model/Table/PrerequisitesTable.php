@@ -13,7 +13,6 @@ use Cake\Validation\Validator;
  */
 class PrerequisitesTable extends Table
 {
-
     /**
      * Initialize method
      *

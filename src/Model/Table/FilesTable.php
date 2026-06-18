@@ -14,7 +14,6 @@ use Cake\Validation\Validator;
  */
 class FilesTable extends Table
 {
-
     /**
      * Initialize method
      *
@@ -31,7 +30,7 @@ class FilesTable extends Table
 
         $this->addBehavior('Josegonzalez/Upload.Upload', ['file' => [
             'path' => 'webroot{DS}files{DS}{field-value:event_id}{DS}',
-            'restoreValueOnFailure' => false
+            'restoreValueOnFailure' => false,
         ]]);
         $this->addBehavior('Timestamp');
 
@@ -58,13 +57,13 @@ class FilesTable extends Table
         $validator->add('file', 'fileUnderFormSizeLimit', [
             'rule' => 'isUnderFormSizeLimit',
             'message' => 'This file is too large.',
-            'provider' => 'upload'
+            'provider' => 'upload',
         ]);
 
         $validator->add('file', 'fileFileUpload', [
             'rule' => 'isFileUpload',
             'message' => 'There was no file found to upload',
-            'provider' => 'upload'
+            'provider' => 'upload',
         ]);
 
         return $validator;

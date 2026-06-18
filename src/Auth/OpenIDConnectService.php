@@ -16,7 +16,7 @@ class OpenIDConnectService
             Configure::read('OIDC.client_secret')
         );
         $this->oidc->setRedirectURL(Configure::read('OIDC.redirect_uri'));
-        $this->oidc->providerConfigParam(array('userinfo_endpoint'=>Configure::read('OIDC.url_resource_owner_details')));
+        $this->oidc->providerConfigParam(['userinfo_endpoint' => Configure::read('OIDC.url_resource_owner_details')]);
     }
 
     /**
@@ -30,7 +30,7 @@ class OpenIDConnectService
 
     /**
      * OIDC Callback method, read userInfo returned by OIDC and populate auth user array
-     * 
+     *
      * @return boolean true if authenticated
      */
     public function authenticateCallback($request)
@@ -39,6 +39,7 @@ class OpenIDConnectService
         if ($authenticated) {
             $this->storeTokenInSession($request);
         }
+
         return $authenticated;
     }
 
@@ -50,7 +51,7 @@ class OpenIDConnectService
 
     /**
      * Get user data from OIDC userInfo
-     * 
+     *
      * @return array of user data that can be set to the Auth
      */
     public function getUserData()
@@ -79,7 +80,7 @@ class OpenIDConnectService
 
     /**
      * Extract groups from OIDC userInfo formatted group string
-     * 
+     *
      * @param $userInfo
      * @return array of user group name strings
      */
@@ -102,7 +103,7 @@ class OpenIDConnectService
 
     /**
      * Update user groups from OIDC userInfo
-     * 
+     *
      * @param $session Used to get the access token
      * @return array of user group name strings
      */
@@ -110,6 +111,7 @@ class OpenIDConnectService
     {
         $this->oidc->setAccessToken($this->getTokenFromSession($session));
         $newUserInfo = $this->oidc->requestUserInfo("groups");
+
         return $this->getGroupsFromUserInfo($newUserInfo);
     }
 

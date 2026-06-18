@@ -14,7 +14,6 @@ use Cake\Validation\Validator;
  */
 class CalendarSuperConfigurationsTable extends Table
 {
-
     /**
      * Initialize method
      *

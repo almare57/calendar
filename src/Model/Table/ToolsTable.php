@@ -14,7 +14,6 @@ use Cake\Validation\Validator;
  */
 class ToolsTable extends Table
 {
-
     /**
      * Initialize method
      *

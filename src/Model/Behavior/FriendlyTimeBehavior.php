@@ -14,7 +14,7 @@ class FriendlyTimeBehavior extends Behavior
         'fields' => ['event_start', 'event_end'],
         'format' => 'm/d/Y g:i A',
         'from_timezone' => 'America/Chicago',
-        'to_timezone' => 'UTC'
+        'to_timezone' => 'UTC',
     ];
 
     /**

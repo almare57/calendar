@@ -9,17 +9,16 @@ use Cake\TestSuite\IntegrationTestCase;
  */
 class HonorariaControllerTest extends IntegrationTestCase
 {
-
     /**
      * Fixtures
      *
      * @var array
      */
     public $fixtures = [
-		'app.honorarias',
-		'app.events',
-		'app.committees'
-	];
+        'app.honorarias',
+        'app.events',
+        'app.committees',
+    ];
 
     /**
      * Test index method

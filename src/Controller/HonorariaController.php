@@ -10,7 +10,6 @@ use App\Controller\AppController;
  */
 class HonorariaController extends AppController
 {
-
     /**
      * Index method
      *
@@ -19,7 +18,7 @@ class HonorariaController extends AppController
     public function index()
     {
         $this->paginate = [
-            'contain' => ['Events', 'Committees']
+            'contain' => ['Events', 'Committees'],
         ];
         $honoraria = $this->paginate($this->Honoraria);
 
@@ -37,7 +36,7 @@ class HonorariaController extends AppController
     public function view($id = null)
     {
         $honorarium = $this->Honoraria->get($id, [
-            'contain' => ['Events', 'Committees']
+            'contain' => ['Events', 'Committees'],
         ]);
 
         $this->set('honorarium', $honorarium);
@@ -78,7 +77,7 @@ class HonorariaController extends AppController
     public function edit($id = null)
     {
         $honorarium = $this->Honoraria->get($id, [
-            'contain' => []
+            'contain' => [],
         ]);
         if ($this->request->is(['patch', 'post', 'put'])) {
             $honorarium = $this->Honoraria->patchEntity($honorarium, $this->request->data);

@@ -9,7 +9,6 @@ use Cake\TestSuite\TestCase;
  */
 class ContactTest extends TestCase
 {
-
     /**
      * Test subject
      *

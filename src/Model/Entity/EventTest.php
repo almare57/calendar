@@ -9,7 +9,6 @@ use Cake\TestSuite\TestCase;
  */
 class EventTest extends TestCase
 {
-
     /**
      * Test subject
      *

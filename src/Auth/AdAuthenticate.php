@@ -12,7 +12,6 @@ use LdapRecord\Models\ModelNotFoundException;
 use LdapRecord\Container;
 use LdapRecord\Connection;
 
-
 class AdAuthenticate extends FormAuthenticate
 {
     /**
@@ -37,13 +36,12 @@ class AdAuthenticate extends FormAuthenticate
             'version' => 3,
             'options' => [
                 // See: http://php.net/ldap_set_option
-                LDAP_OPT_X_TLS_REQUIRE_CERT => LDAP_OPT_X_TLS_NEVER
-            ]
+                LDAP_OPT_X_TLS_REQUIRE_CERT => LDAP_OPT_X_TLS_NEVER,
+            ],
         ]);
 
         Container::addConnection($this->connection);
     }
-
 
     /**
      * Create a friendly, formatted groups array
@@ -70,7 +68,7 @@ class AdAuthenticate extends FormAuthenticate
      */
     public function authenticate(Request $request, Response $response)
     {
-        if( !array_key_exists("username",$request->data) || !array_key_exists("password",$request->data )){
+        if (!array_key_exists("username", $request->data) || !array_key_exists("password", $request->data)) {
             return false;
         }
 
@@ -89,25 +87,20 @@ class AdAuthenticate extends FormAuthenticate
      */
     public function findAdUser($username, $password)
     {
-        try
-        {
+        try {
             $user = User::findByOrFail($this->config['username_field'], trim($username));
             /*$user = $this->connection->query()
                 ->where($this->config['username_field'], '=',$username)
                 ->firstOrFail();*/
 
-            if ( $this->connection->auth()->attempt($user->getDn(), $password))
-            {
+            if ($this->connection->auth()->attempt($user->getDn(), $password)) {
                 $results = [];
                 $results['ssologin'] = false;
                 $attributes = $user->getAttributes();
-                foreach ($attributes as $key => $value){
-                    if(is_array($value) && count($value) == 1)
-                    {
+                foreach ($attributes as $key => $value) {
+                    if (is_array($value) && count($value) == 1) {
                         $results[$key] = $value[0];
-                    }
-                    else
-                    {
+                    } else {
                         $results[$key] = $value;
                     }
                 }
@@ -116,6 +109,7 @@ class AdAuthenticate extends FormAuthenticate
                 foreach ($groups as $g) {
                     $results['groups'][] = $g->cn[0];
                 }
+
                 return $results;
             }
 

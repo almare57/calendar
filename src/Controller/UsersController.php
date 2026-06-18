@@ -3,7 +3,6 @@ namespace App\Controller;
 
 use App\Auth\OpenIDConnectService;
 use App\Controller\AppController;
-
 use Cake\Log\Log;
 use Cake\Event\Event;
 use Cake\Core\Configure;
@@ -72,7 +71,7 @@ class UsersController extends AppController
                 'ad_username' => $user['samaccountname'],
                 'email' => $user['mail'],
                 'phone' => $user['telephonenumber'],
-                'w9_on_file' => false
+                'w9_on_file' => false,
             ];
 
             $contact = $contactsTable->newEntity($data);
@@ -99,10 +98,11 @@ class UsersController extends AppController
         if (isset($this->request->data['username'])) {
             if (preg_match('/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i', $this->request->data['username'])) {
                 $this->Flash->error(sprintf('Invalid username or password, try again. <br><i>(Be sure to use your DMS username, NOT your email or Talk username)</i>'), ['escape' => false]);
+
                 return;
             }
         }
-        
+
         if ($this->request->is('post')) {
             $user = $this->Auth->identify();
 
@@ -163,12 +163,14 @@ class UsersController extends AppController
                 // TODO(mandarl): Add logic to redirect to authDest
 
                 Log::info('OIDC Callback: User authenticated ' . $user['samaccountname']);
+
                 return $this->redirect(['controller' => '/', 'action' => 'index']);
             }
         } catch (Exception $e) {
             // Handle exceptions (e.g., user not found)
             Log::error('Authentication failed: ' . $e->getMessage());
             $this->Flash->error('Authentication failed: ' . $e->getMessage());
+
             return $this->redirect(['controller' => 'Users', 'action' => 'login']);
         }
     }

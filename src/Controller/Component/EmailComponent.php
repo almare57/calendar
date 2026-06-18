@@ -49,7 +49,6 @@ class EmailComponent extends Component
         $this->sendEmail($contact->name, $contact->email, $subject, $this->generateContainer($message));
     }
 
-
     /**
      * @param string $name Name of the person
      * @param string $addr Email address of the person
@@ -72,7 +71,6 @@ class EmailComponent extends Component
             $this->log($th);
         }
     }
-
 
     /**
      * @param string $subject The subject line text
@@ -440,7 +438,6 @@ class EmailComponent extends Component
 
         $this->sendEmail($event->contact->name, $event->contact->email, $subject, $this->generateContainer($message));
     }
-
 
     /**
      * @param Registration $registration Registration ref, contains user info to notify and the like.

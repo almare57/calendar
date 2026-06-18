@@ -9,15 +9,14 @@ use Cake\TestSuite\IntegrationTestCase;
  */
 class UsersControllerTest extends IntegrationTestCase
 {
-
     /**
      * Fixtures
      *
      * @var array
      */
     public $fixtures = [
-		
-	];
+
+    ];
 
     /**
      * Test beforeFilter method

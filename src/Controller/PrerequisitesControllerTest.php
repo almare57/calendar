@@ -9,15 +9,14 @@ use Cake\TestSuite\IntegrationTestCase;
  */
 class PrerequisitesControllerTest extends IntegrationTestCase
 {
-
     /**
      * Fixtures
      *
      * @var array
      */
     public $fixtures = [
-		'app.prerequisites'
-	];
+        'app.prerequisites',
+    ];
 
     /**
      * Test beforeFilter method

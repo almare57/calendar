@@ -14,7 +14,6 @@ use Cake\Validation\Validator;
  */
 class W9sTable extends Table
 {
-
     /**
      * Initialize method
      *
@@ -31,8 +30,8 @@ class W9sTable extends Table
 
         $this->addBehavior('Josegonzalez/Upload.Upload', [
             'file' => [
-                'path' => 'protected{DS}files{DS}{model}{DS}{field}{DS}'
-            ]
+                'path' => 'protected{DS}files{DS}{model}{DS}{field}{DS}',
+            ],
         ]);
         $this->addBehavior('Timestamp');
 
@@ -56,13 +55,13 @@ class W9sTable extends Table
         $validator->add('file', 'fileUnderFormSizeLimit', [
             'rule' => 'isUnderFormSizeLimit',
             'message' => 'This file is too large.',
-            'provider' => 'upload'
+            'provider' => 'upload',
         ]);
 
         $validator->add('file', 'fileFileUpload', [
             'rule' => 'isFileUpload',
             'message' => 'There was no file found to upload',
-            'provider' => 'upload'
+            'provider' => 'upload',
         ]);
 
         return $validator;

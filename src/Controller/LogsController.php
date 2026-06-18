@@ -11,20 +11,20 @@ class LogsController extends AppController
         return $this->inAdminstrativeGroup($user, 'Calendar Super Admins');
     }
 
-	public function index ()
+    public function index()
     {
         $this->Crud->on(
             'beforePaginate',
             function (\Cake\Event\Event $event) {
-               	if (!empty($_GET['start_date']) || !empty($_GET['end_date']) || !empty($_GET['user_name']) || !empty($_GET['search_string'])) {
-		    	    $where = [];
+                if (!empty($_GET['start_date']) || !empty($_GET['end_date']) || !empty($_GET['user_name']) || !empty($_GET['search_string'])) {
+                    $where = [];
 
                     if (!empty($_GET['start_date']) && !empty($_GET['end_date'])) {
-                	    $start_date = new \DateTime($_GET['start_date'] . ' 23:59:59', new \DateTimeZone('America/Chicago'));
-                	    $start_date->setTimezone(new \DateTimeZone('UTC'));
+                        $start_date = new \DateTime($_GET['start_date'] . ' 23:59:59', new \DateTimeZone('America/Chicago'));
+                        $start_date->setTimezone(new \DateTimeZone('UTC'));
 
-                	    $end_date = new \DateTime($_GET['end_date'] . ' 23:59:59', new \DateTimeZone('America/Chicago'));
-                	    $end_date->setTimezone(new \DateTimeZone('UTC'));
+                        $end_date = new \DateTime($_GET['end_date'] . ' 23:59:59', new \DateTimeZone('America/Chicago'));
+                        $end_date->setTimezone(new \DateTimeZone('UTC'));
 
                         $where['Logs.date_time >='] = $start_date->format('Y-m-d H:i:s');
                         $where['Logs.date_time <='] = $end_date->format('Y-m-d H:i:s');
@@ -39,11 +39,11 @@ class LogsController extends AppController
                     }
 
                     $event->getSubject()->query
-                        ->where($where )
+                        ->where($where)
                         ->order(['Logs.date_time' => 'DESC']);
                     $this->paginate['limit'] = 50;
                 } else {
-        	        $event->getSubject()->query->select([
+                    $event->getSubject()->query->select([
                         'Logs.date_time',
                         'Logs.description',
                         'Logs.user',
@@ -59,5 +59,5 @@ class LogsController extends AppController
         );
 
         return $this->Crud->execute();
-	}
+    }
 }

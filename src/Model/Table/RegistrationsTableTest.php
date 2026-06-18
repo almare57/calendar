@@ -10,7 +10,6 @@ use Cake\TestSuite\TestCase;
  */
 class RegistrationsTableTest extends TestCase
 {
-
     /**
      * Test subject
      *
@@ -24,9 +23,9 @@ class RegistrationsTableTest extends TestCase
      * @var array
      */
     public $fixtures = [
-		'app.registrations',
-		'app.events'
-	];
+        'app.registrations',
+        'app.events',
+    ];
 
     /**
      * setUp method

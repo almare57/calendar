@@ -14,7 +14,6 @@ use Cake\Validation\Validator;
  */
 class ConfigurationsTable extends Table
 {
-
     /**
      * Initialize method
      *

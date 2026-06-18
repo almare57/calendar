@@ -56,9 +56,9 @@ class AppController extends Controller
                     'admin_username' => Configure::read('ActiveDirectory.admin_username'),
                     'admin_password' => Configure::read('ActiveDirectory.admin_password'),
                     'account_suffix' => Configure::read('ActiveDirectory.account_suffix'),
-                    'use_tls' => Configure::read('ActiveDirectory.use_tls')
-                ]
-            ]
+                    'use_tls' => Configure::read('ActiveDirectory.use_tls'),
+                ],
+            ],
         ];
 
         $this->loadComponent('Auth', [
@@ -66,16 +66,16 @@ class AppController extends Controller
             'authorize' => ['Controller'],
             'loginAction' => [
                 'controller' => 'Users',
-                'action' => 'login'
+                'action' => 'login',
             ],
             'loginRedirect' => [
                 'controller' => 'Events',
-                'action' => 'index'
+                'action' => 'index',
             ],
             'logoutRedirect' => [
                 'controller' => 'Events',
-                'action' => 'index'
-            ]
+                'action' => 'index',
+            ],
         ]);
         $this->loadComponent('Crud.Crud', [
             'actions' => [
@@ -83,8 +83,8 @@ class AppController extends Controller
                 'Crud.Add',
                 'Crud.Edit',
                 'Crud.View',
-                'Crud.Delete'
-            ]
+                'Crud.Delete',
+            ],
         ]);
         $this->loadComponent('Flash');
         $this->loadComponent('RequestHandler');
@@ -100,15 +100,17 @@ class AppController extends Controller
         $this->loadComponent('Email');
     }
 
-    public function customLog($description) {
+    public function customLog($description)
+    {
         $user = $this->Auth->user() != null ? $this->Auth->user()['samaccountname'] : null;
         $action = $this->request->getParam('action');
 
         // don't log some stuff
-        if( is_null($user) ||
+        if (
+            is_null($user) ||
             $action === 'index' ||
-            $action === 'view' ){
-
+            $action === 'view'
+        ) {
             return;
         }
 
@@ -134,7 +136,7 @@ class AppController extends Controller
      */
     public function beforeRender(Event $event)
     {
-        $this->customLog('Viewed ' . $_SERVER[ 'REQUEST_URI' ]);
+        $this->customLog('Viewed ' . $_SERVER['REQUEST_URI']);
 
         $isAuthorized = [
             'canManageCategories' => 0,
@@ -147,7 +149,7 @@ class AppController extends Controller
             'canManageHonoraria' => 0,
             'canManageW9s' => 0,
             'canDisableHonoraria' => 0,
-            'canManageFinanceReports' => 0
+            'canManageFinanceReports' => 0,
         ];
 
         $hasMenu = ['hasAdminMenu' => 0, 'hasFinancialMenu' => 0, 'hasCalendarAdminMenu' => 0];
@@ -162,18 +164,18 @@ class AppController extends Controller
                     'canManageEvents',
                     'canManagePreqequisites',
                     'canManageRooms',
-                    'canManageTools'
+                    'canManageTools',
                 ],
                 'Honorarium Admins' => [
-                    'canManageHonoraria'
+                    'canManageHonoraria',
                 ],
                 'Financial Reporting' => [
                     'canManageW9s',
                     'canManageFinanceReports',
-                    'canExportHonoraria'
+                    'canExportHonoraria',
                 ],
                 'Calendar Super Admins' => [
-                    'canDisableHonoraria'
+                    'canDisableHonoraria',
                 ],
             ];
 
@@ -206,7 +208,8 @@ class AppController extends Controller
         $this->set($hasMenu);
         $this->set('isDevelopment', Configure::read("isDevelopment"));
 
-        if (!array_key_exists('_serialize', $this->viewVars) &&
+        if (
+            !array_key_exists('_serialize', $this->viewVars) &&
             in_array($this->response->getType(), ['application/json', 'application/xml'])
         ) {
             $this->set('_serialize', true);
@@ -263,6 +266,7 @@ class AppController extends Controller
             return false;
         }
         $user['groups'] = $groups;
+
         return $this->inAdminstrativeGroup($user, $group);
     }
 
@@ -301,9 +305,11 @@ class AppController extends Controller
             foreach ($adUser->groups()->get() as $g) {
                 $groups[] = $g->cn[0];
             }
+
             return $groups;
         } catch (\Exception $e) {
             Log::warning('AD group refresh failed for ' . $user['samaccountname'] . ': ' . $e->getMessage());
+
             return null;
         }
     }
@@ -317,10 +323,12 @@ class AppController extends Controller
      */
     public function inAdminstrativeGroup($user, $group)
     {
-        if ($user
+        if (
+            $user
             && array_key_exists('groups', $user)
             && is_array($user['groups'])
-            && in_array($group, $user['groups'])) {
+            && in_array($group, $user['groups'])
+        ) {
             return true;
         }
 

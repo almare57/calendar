@@ -15,7 +15,6 @@ use Cake\Validation\Validator;
  */
 class HonorariaTable extends Table
 {
-
     /**
      * Initialize method
      *

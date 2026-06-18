@@ -9,7 +9,6 @@ use Cake\TestSuite\Fixture\TestFixture;
  */
 class HonorariaFixture extends TestFixture
 {
-
     /**
      * Fields
      *
@@ -44,7 +43,7 @@ class HonorariaFixture extends TestFixture
                 'committee_id' => 1,
                 'paid' => 1,
                 'created' => '2018-11-05 02:11:23',
-                'modified' => '2018-11-05 02:11:23'
+                'modified' => '2018-11-05 02:11:23',
             ],
         ];
         parent::init();
