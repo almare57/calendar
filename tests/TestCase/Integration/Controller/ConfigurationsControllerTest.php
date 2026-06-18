@@ -1,13 +1,13 @@
 <?php
-namespace App\Test\TestCase\Controller;
+namespace App\Test\TestCase\Integration\Controller;
 
-use App\Controller\RoomsController;
+use App\Controller\ConfigurationsController;
 use Cake\TestSuite\IntegrationTestCase;
 
 /**
- * App\Controller\RoomsController Test Case
+ * App\Controller\ConfigurationsController Test Case
  */
-class RoomsControllerTest extends IntegrationTestCase
+class ConfigurationsControllerTest extends IntegrationTestCase
 {
     /**
      * Fixtures
@@ -15,8 +15,7 @@ class RoomsControllerTest extends IntegrationTestCase
      * @var array
      */
     public $fixtures = [
-        'app.rooms',
-        'app.events',
+        'app.Configurations',
     ];
 
     /**

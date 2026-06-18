@@ -249,6 +249,15 @@ return [
             'quoteIdentifiers' => false,
             'url' => env('DATABASE_URL', null),
         ],
+        'test' => [
+            'className' => 'Cake\Database\Connection',
+            'driver' => 'Cake\Database\Driver\Mysql',
+            'persistent' => false,
+            'host' => env('DB_HOST', 'localhost'),
+            'username' => env('DB_USERNAME', 'mysql'),
+            'password' => env('DB_PASSWORD', 'mysql'),
+            'database' => env('DB_TEST_DATABASE', 'dms-calendar-test'),
+        ],
     ],
 
     /**

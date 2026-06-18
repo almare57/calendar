@@ -1,5 +1,5 @@
 <?php
-namespace App\Test\TestCase\Controller;
+namespace App\Test\TestCase\Integration\Controller;
 
 use App\Controller\CommitteesController;
 use Cake\TestSuite\IntegrationTestCase;
@@ -15,8 +15,8 @@ class CommitteesControllerTest extends IntegrationTestCase
      * @var array
      */
     public $fixtures = [
-        'app.committees',
-        'app.honorarias',
+        'app.Committees',
+        'app.Honoraria',
     ];
 
     /**

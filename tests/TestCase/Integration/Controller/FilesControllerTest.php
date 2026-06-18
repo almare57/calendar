@@ -1,5 +1,5 @@
 <?php
-namespace App\Test\TestCase\Controller;
+namespace App\Test\TestCase\Integration\Controller;
 
 use App\Controller\FilesController;
 use Cake\TestSuite\IntegrationTestCase;
@@ -15,8 +15,8 @@ class FilesControllerTest extends IntegrationTestCase
      * @var array
      */
     public $fixtures = [
-        'app.files',
-        'app.events',
+        'app.Files',
+        'app.Events',
     ];
 
     /**

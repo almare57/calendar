@@ -1,5 +1,5 @@
 <?php
-namespace App\Test\TestCase\Controller;
+namespace App\Test\TestCase\Integration\Controller;
 
 use App\Controller\EventsController;
 use Cake\TestSuite\IntegrationTestCase;
@@ -15,15 +15,15 @@ class EventsControllerTest extends IntegrationTestCase
      * @var array
      */
     public $fixtures = [
-        'app.events',
-        'app.rooms',
-        'app.contacts',
-        'app.prerequisites',
-        'app.honorarias',
-        'app.categories',
-        'app.tools',
-        'app.files',
-        'app.registrations',
+        'app.Events',
+        'app.Rooms',
+        'app.Contacts',
+        'app.Prerequisites',
+        'app.Honoraria',
+        'app.Categories',
+        'app.Tools',
+        'app.Files',
+        'app.Registrations',
     ];
 
     /**

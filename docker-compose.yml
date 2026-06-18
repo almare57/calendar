@@ -73,6 +73,8 @@ services:
       MYSQL_DATABASE: 'dms-calendar'
       MYSQL_USER: 'calendar'
       MYSQL_PASSWORD: 'calendar'
+    volumes:
+      - ./.docker/mariadb/init:/docker-entrypoint-initdb.d
     networks:
       main:
         aliases:

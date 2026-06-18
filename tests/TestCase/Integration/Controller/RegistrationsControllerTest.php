@@ -1,5 +1,5 @@
 <?php
-namespace App\Test\TestCase\Controller;
+namespace App\Test\TestCase\Integration\Controller;
 
 use App\Controller\RegistrationsController;
 use Cake\TestSuite\IntegrationTestCase;
@@ -15,8 +15,8 @@ class RegistrationsControllerTest extends IntegrationTestCase
      * @var array
      */
     public $fixtures = [
-        'app.registrations',
-        'app.events',
+        'app.Registrations',
+        'app.Events',
     ];
 
     /**
